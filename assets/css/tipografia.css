@@ -1,0 +1,17 @@
+/* Fontes da marca. O arquivo OTF é instalado localmente pelo proprietário. */
+
+@font-face {
+  font-family: "Futura Extra Bold Oblique";
+  src: local("Futura Extra Bold Oblique"),local("Futura-ExtraBoldOblique"),url("../fonts/futura-extra-bold-oblique.otf") format("opentype");
+  font-style: oblique;
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --brand-wine: #5A070A;
+  --brand-gold: #FCCA16;
+  --brand-cream: #FDF6DA;
+  --font-body: "Montserrat",Arial,Helvetica,sans-serif;
+  --font-title: "Futura Extra Bold Oblique","Montserrat",Arial,Helvetica,sans-serif;
+}

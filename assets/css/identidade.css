@@ -1,0 +1,477 @@
+/* Identidade visual Galpão dos Tecidos — aplicada depois das folhas de layout existentes. */
+
+:root {
+  --ink: #5A070A;
+  --sub: #71554e;
+  --paper: #fffefa;
+  --cream: #FDF6DA;
+  --line: #e8dcc4;
+  --green: #5A070A;
+  --blue: #430508;
+  --yellow: #FCCA16;
+  --white: #fff;
+  --header: 104px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+button,input,select,textarea {
+  font-family: inherit;
+}
+
+h1,h2,.mega-intro b,.category-tile-label {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-style: oblique;
+  letter-spacing: -.025em;
+}
+
+.hero-center h1,.hero-center h2,.catalog-promo h2,.arrivals-head h2,.editorial-categories-heading h2 {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-style: oblique;
+  letter-spacing: -.025em;
+  line-height: 1.12;
+}
+
+.hero-center h1,.hero-center h2 {
+  color: #fff;
+  text-shadow: 0 2px 15px #0005;
+}
+
+.site-header,body[data-page="home"] .site-header,body[data-page="home"] .site-header.is-scrolled,body[data-page="home"] .site-header:has(.nav-group:hover),body[data-page="home"] .site-header:has(.nav-group:focus-within) {
+  background: var(--brand-cream);
+  color: var(--brand-wine);
+  border-bottom: 1px solid #e8dcc4;
+}
+
+.site-header .brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 112px;
+  max-width: 190px;
+  margin: 0;
+  line-height: 1;
+  flex: none;
+}
+
+.site-header .brand-logo-img {
+  width: auto;
+  height: calc(var(--header) - 20px);
+  max-height: 84px;
+  max-width: 160px;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-subtitle {
+  font-family: var(--font-body);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.desktop-nav a,.header-actions .icon-btn,.mobile-only {
+  color: inherit;
+}
+
+.desktop-nav a:hover {
+  color: var(--brand-wine);
+}
+
+.hero-cta,.catalog-promo {
+  background: var(--brand-gold)!important;
+  color: var(--brand-wine)!important;
+}
+
+.hero-cta {
+  border-color: var(--brand-gold)!important;
+}
+
+.catalog-promo h2,.catalog-promo p,.catalog-promo .eyebrow {
+  color: var(--brand-wine)!important;
+}
+
+.catalog-promo a.btn,.btn-dark,.catalog-add-btn {
+  background: var(--brand-wine);
+  border-color: var(--brand-wine);
+  color: white;
+}
+
+.catalog-promo a.btn {
+  background: var(--brand-wine)!important;
+  border-color: var(--brand-wine)!important;
+}
+
+.catalog-promo a.btn:hover,.btn-dark:hover,.catalog-add-btn:hover {
+  background: #430508!important;
+  border-color: #430508!important;
+  color: #fff!important;
+}
+
+.footer {
+  background: var(--brand-wine);
+  color: var(--brand-cream);
+}
+
+.footer .brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  min-width: 0;
+}
+
+.footer .brand-logo-img {
+  width: 138px;
+  height: auto;
+  max-height: none;
+  max-width: 100%;
+  border: 5px solid var(--brand-cream);
+  border-radius: 3px;
+}
+
+.footer .brand-subtitle,.footer-brand p,.footer-address p,.footer-bottom,.footer a {
+  color: var(--brand-cream);
+}
+
+.footer a:hover {
+  color: var(--brand-gold);
+}
+
+.cookie-banner,.cookie-settings-card,.map-consent {
+  background: var(--brand-cream);
+}
+
+:focus-visible {
+  outline-color: var(--brand-wine);
+}
+
+.footer :focus-visible,.hero :focus-visible {
+  outline-color: var(--brand-gold);
+}
+
+@media(max-width:1000px) {
+  :root {
+    --header: 88px;
+  }
+  .site-header .brand {
+    margin: auto;
+    min-width: 0;
+  }
+  .site-header .brand-logo-img {
+    height: calc(var(--header) - 17px);
+    max-width: 132px;
+  }
+}
+
+@media(max-width:700px) {
+  :root {
+    --header: 78px;
+  }
+  .site-header .brand-logo-img {
+    height: calc(var(--header) - 15px);
+    max-width: 115px;
+  }
+  .brand-subtitle {
+    font-size: 6px;
+  }
+  .header-inner {
+    gap: 6px;
+  }
+  .footer .brand-logo-img {
+    width: 116px;
+  }
+}
+
+/* V11 — marca adaptada ao fundo, mapa colorido e Instagram */
+
+.brand-subtitle {
+  display: none!important;
+}
+
+.site-header .brand-logo-img {
+  height: calc(var(--header) - 12px);
+  max-height: 88px;
+  max-width: 165px;
+}
+
+.footer .brand-logo-img {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  width: 166px;
+  height: auto;
+  max-width: 100%;
+}
+
+.footer-brand > p {
+  display: none!important;
+}
+
+.home-map iframe {
+  filter: none!important;
+}
+
+.instagram-profile {
+  display: inline-block;
+  margin: 0 0 12px;
+  color: var(--brand-wine);
+  font-weight: 700;
+  font-size: 15px;
+  transition: letter-spacing .2s;
+}
+
+.instagram-profile:hover {
+  letter-spacing: .045em;
+}
+
+.instagram-profile[hidden],.instagram-live[hidden],.instagram-gallery-note[hidden],#instagram-carousel[hidden] {
+  display: none!important;
+}
+
+.instagram-gallery-note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--sub);
+  margin: 0 12px 18px;
+  letter-spacing: .035em;
+}
+
+.instagram-live {
+  width: 100%;
+  text-align: center;
+  padding: 0 0 22px;
+}
+
+.instagram-live .instagram-consent {
+  padding: 30px 20px;
+  background: var(--brand-cream);
+  color: var(--brand-wine);
+}
+
+.instagram-consent p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 10px auto 18px;
+  max-width: 530px;
+}
+
+.instagram-live button {
+  cursor: pointer;
+  background: var(--brand-wine);
+  color: #fff;
+  border: 0;
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+
+.instagram-live iframe {
+  display: block;
+  width: 100%;
+  height: clamp(160px,17vw,340px);
+  border: 0;
+  background: var(--brand-cream);
+}
+
+.instagram-live .instagram-live-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 14px 12px;
+  flex-wrap: wrap;
+}
+
+.instagram-live-actions a {
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.instagram-live-actions button {
+  background: transparent;
+  color: var(--brand-wine);
+  border: 1px solid var(--brand-wine);
+}
+
+@media(max-width:700px) {
+  .site-header .brand-logo-img {
+    height: calc(var(--header) - 14px);
+    max-width: 125px;
+  }
+  .footer .brand-logo-img {
+    width: 140px;
+  }
+  .instagram-live iframe {
+    height: clamp(180px,36vw,300px);
+  }
+}
+
+/* V12 — link de perfil e mosaico de fotografias navegável. */
+
+.footer-brand .footer-social {
+  display: none;
+}
+
+.instagram-profile.instagram-gallery-note {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand-wine);
+}
+
+a.instagram-shot {
+  display: block;
+  cursor: pointer;
+}
+
+a.instagram-shot:focus-visible {
+  outline: 3px solid var(--brand-gold);
+  outline-offset: -4px;
+}
+
+
+/* Cabeçalho compacto: a marca permanece no centro geométrico da tela,
+   independentemente da diferença de largura entre menu e ações. */
+@media (max-width: 1000px) {
+  .site-header .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0;
+  }
+  .site-header .header-inner > [data-open-menu] {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    margin: 0;
+  }
+  .site-header .header-inner > .brand {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    align-items: center;
+  }
+  .site-header .header-actions {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    margin: 0;
+  }
+  .site-header .brand-logo-img {
+    max-width: 104px;
+    object-fit: contain;
+  }
+}
+
+/* V15 — controles com a mesma cor no Safari/iOS e nos demais navegadores. */
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button, input, select, textarea {
+  color: inherit;
+  accent-color: var(--brand-wine);
+}
+
+button, input[type="button"], input[type="submit"], input[type="reset"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+select:not([multiple]):not([size]) {
+  -webkit-appearance: none;
+  appearance: none;
+  color: var(--brand-wine);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%235A070A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 14px 14px;
+  padding-right: 30px;
+}
+
+a[x-apple-data-detectors] {
+  color: inherit !important;
+  text-decoration: inherit !important;
+}
+
+.mega-menu, .mega-intro, .mega-intro b, .mega-intro .eyebrow,
+.mega-intro a, .mega-links a, .arrivals-head h2, .arrivals-all {
+  color: var(--brand-wine);
+}
+
+.hero-cta:hover, .hero-cta:focus-visible, .hero-cta:active {
+  background: var(--brand-wine) !important;
+  color: var(--brand-gold) !important;
+  border-color: var(--brand-gold) !important;
+}
+
+.btn-outline:hover, .btn-outline:focus-visible {
+  background: var(--brand-cream);
+  color: var(--brand-wine);
+}
+
+.footer-cart-trigger { color: var(--brand-cream); }
+.footer-cart-trigger:hover { color: var(--brand-gold); }
+
+.product-accordion summary {
+  color: var(--brand-wine);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.product-accordion summary::-webkit-details-marker { display: none; }
+.product-accordion summary::after { content: '+'; font-size: 20px; line-height: 1; }
+.product-accordion[open] summary::after { content: '−'; }
+
+.instagram-head { padding-inline: 16px; }
+.instagram-head:has(.instagram-subtitle[hidden]) { margin-bottom: 16px; }
+.instagram-profile.instagram-gallery-note { color: var(--brand-wine); text-decoration: underline; text-underline-offset: 4px; }
+.instagram-profile:hover { color: #430508; }
+
+/* Larguras fluidas sem esticar excessivamente textos ou cartões em desktops amplos. */
+.shell { width: min(calc(100% - clamp(32px, 4vw, 96px)), 1640px); }
+.header-inner, .catalog-results, .product-layout > *, .footer-main > * { min-width: 0; }
+.hero-center { max-width: min(100% - 32px, 900px); }
+.catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 1800px) {
+  .shell { width: min(calc(100% - 100px), 1680px); }
+}
+@media (max-width: 1200px) {
+  .site-header .header-inner { gap: clamp(12px, 2vw, 25px); }
+  .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1000px) {
+  .site-header .header-inner { gap: 0; }
+}
+@media (max-width: 700px) {
+  .shell { width: calc(100% - 32px); }
+  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; }
+  .sort-label select { font-size: 16px; max-width: 100%; }
+  .hero-cta { max-width: 100%; }
+}
+@media (max-width: 360px) {
+  .shell { width: calc(100% - 24px); }
+  .catalog-card-actions { min-width: 0; }
+}

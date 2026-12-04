@@ -1,0 +1,498 @@
+/* Galpão dos Tecidos V5 — revisão de UX e agrupamento de cores no carrinho. */
+
+/* Sem barra visual de rolagem; rolamento por toque, mouse, teclado e trackpad continua funcionando. */
+
+html {
+  scrollbar-width: none;
+  scroll-padding-top: calc(var(--header) + 18px);
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  overflow-x: clip;
+}
+
+:where(.cart-drawer,.drawer-body,.gallery-thumbs,.mobile-menu,.filters,.instagram-carousel,.arrivals-track) {
+  scrollbar-width: none;
+}
+
+:where(.cart-drawer,.drawer-body,.gallery-thumbs,.mobile-menu,.filters,.instagram-carousel,.arrivals-track)::-webkit-scrollbar {
+  display: none;
+}
+
+/* Seleção de cor: amostras quadradas, indicação inequívoca e nome sempre visível. */
+
+.product-summary .swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px 13px;
+  margin: 6px 0 8px;
+}
+
+.color-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 5px 2px;
+  min-width: 70px;
+  max-width: 112px;
+  cursor: pointer;
+  color: #5A070A;
+  transition: transform .25s,color .25s;
+  position: relative;
+}
+
+.color-choice:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.color-choice-sample {
+  width: 55px;
+  height: 55px;
+  background: var(--swatch);
+  border: 1px solid rgba(0,0,0,.16);
+  position: relative;
+  display: grid;
+  place-items: center;
+  transition: box-shadow .2s,outline-color .2s;
+}
+
+.color-choice[aria-pressed=true] .color-choice-sample {
+  outline: 2px solid #262626;
+  outline-offset: 4px;
+}
+
+.color-choice-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  color: #5A070A;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity .2s,transform .2s;
+}
+
+.color-choice-check svg {
+  width: 13px;
+  height: 13px;
+}
+
+.color-choice[aria-pressed=true] .color-choice-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.color-choice-name {
+  font-size: 12px;
+  line-height: 1.24;
+  font-weight: 400;
+  max-width: 94px;
+  text-align: center;
+  white-space: normal;
+  transition: color .2s;
+}
+
+.color-choice[aria-pressed=true] .color-choice-name {
+  font-weight: 700;
+  color: #5A070A;
+}
+
+.color-choice-status {
+  font-size: 10px;
+  color: #71554e;
+  margin-top: -5px;
+}
+
+.color-choice.is-sold-out {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+.color-choice.is-sold-out .color-choice-sample::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: 50%;
+  height: 1px;
+  transform: rotate(-42deg);
+  background: #464646;
+}
+
+.product-summary #color-selected {
+  font-size: 12px;
+  color: #71554e;
+}
+
+/* Grupo: um único tecido mesmo com várias cores, unidade e preço mantidos. */
+
+.cart-product-group {
+  align-items: start!important;
+}
+
+.cart-product-group .cart-group-photo {
+  display: block;
+  min-width: 0;
+  align-self: start;
+}
+
+.cart-product-group .cart-group-content {
+  min-width: 0;
+}
+
+.cart-product-group .cart-line-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.cart-product-group .cart-line-info strong {
+  white-space: nowrap;
+}
+
+.cart-product-group .cart-line-details {
+  font-size: 12px;
+  color: #71554e;
+  display: block;
+  margin: 7px 0 3px;
+}
+
+.cart-color-rows {
+  display: flex;
+  flex-direction: column;
+  margin-top: 11px;
+  gap: 0;
+}
+
+.cart-color-row {
+  padding: 11px 0 10px;
+  border-top: 1px solid #ededed;
+}
+
+.cart-color-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #5A070A;
+}
+
+.cart-color-chip,.checkout-color-line i {
+  width: 13px;
+  height: 13px;
+  display: inline-block;
+  flex-shrink: 0;
+  background: var(--line-color);
+  border: 1px solid #d4d4d4;
+}
+
+.cart-color-row .cart-line-controls {
+  margin: 9px 0 0 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cart-color-row .mini-qty {
+  height: 31px;
+  border: 1px solid #dedede;
+  display: flex;
+  align-items: center;
+}
+
+.cart-color-row .mini-qty button {
+  width: 31px;
+  font-size: 16px;
+}
+
+.cart-color-row .mini-qty span {
+  width: 37px;
+  font-size: 12px;
+}
+
+.cart-color-row .cart-color-unit {
+  font-size: 12px;
+  color: #71554e;
+}
+
+.cart-color-row .remove-item {
+  padding: 5px 4px!important;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px!important;
+  color: #71554e;
+}
+
+.cart-color-row .remove-item svg {
+  width: 15px;
+  height: 15px;
+}
+
+#cart-page-items .cart-product-group {
+  grid-template-columns: 132px minmax(0,1fr);
+  min-height: 0;
+  padding: 28px 0 32px;
+}
+
+#cart-page-items .cart-product-group img {
+  width: 132px;
+  height: 152px;
+  object-fit: cover;
+}
+
+#cart-page-items .cart-group-content {
+  width: 100%;
+}
+
+#cart-page-items .cart-color-rows {
+  max-width: 500px;
+}
+
+#cart-page-items .cart-line-title {
+  font-size: 16px;
+}
+
+#cart-page-items .cart-line-details {
+  margin: 6px 0 2px;
+}
+
+#cart-page-items .cart-color-row .remove-item {
+  font-size: 11px!important;
+}
+
+/* O minicarrinho continua compacto sem duplicar fotos ou títulos. */
+
+#drawer-items .cart-product-group {
+  display: grid;
+  grid-template-columns: 92px minmax(0,1fr);
+  gap: 17px;
+  padding: 19px 0;
+}
+
+#drawer-items .cart-product-group img {
+  width: 92px;
+  height: 108px;
+  object-fit: cover;
+}
+
+#drawer-items .cart-product-group .cart-line-title {
+  font-size: 15px;
+  line-height: 1.32;
+}
+
+#drawer-items .cart-product-group .cart-line-info strong {
+  font-size: 13px;
+}
+
+#drawer-items .cart-product-group .cart-line-info {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#drawer-items .cart-color-row .cart-line-controls {
+  gap: 7px;
+  margin-left: 0;
+}
+
+#drawer-items .cart-color-row .remove-item span {
+  display: none;
+}
+
+/* Checkout: agrupamento legível, com as quantidades por cor explícitas. */
+
+.checkout-product-group {
+  align-items: start;
+}
+
+.checkout-order-copy .checkout-colors {
+  margin-top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.checkout-color-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #71554e;
+  line-height: 1.45;
+}
+
+.checkout-color-line i {
+  width: 11px;
+  height: 11px;
+}
+
+.checkout-product-group .checkout-order-photo {
+  width: 73px;
+  height: 77px;
+}
+
+.checkout-product-group .checkout-order-photo span {
+  position: absolute;
+  top: -8px;
+  right: -16px;
+  min-width: 36px;
+  white-space: nowrap;
+  font-size: 9px;
+  padding: 0 6px;
+}
+
+.checkout-product-group>strong {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+@media(max-width:760px) {
+  .product-summary .swatches {
+    gap: 11px 10px;
+  }
+  .color-choice {
+    min-width: 65px;
+    max-width: 90px;
+  }
+  .color-choice-sample {
+    width: 49px;
+    height: 49px;
+  }
+  #cart-page-items .cart-product-group {
+    grid-template-columns: 86px minmax(0,1fr);
+    gap: 14px;
+  }
+  #cart-page-items .cart-product-group img {
+    width: 86px;
+    height: 107px;
+  }
+  #cart-page-items .cart-product-group .cart-line-info {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 2px;
+  }
+  #cart-page-items .cart-color-row .cart-line-controls {
+    margin-left: 0;
+    gap: 6px;
+  }
+  #cart-page-items .cart-line-title {
+    font-size: 14px;
+  }
+  #drawer-items .cart-product-group {
+    grid-template-columns: 77px minmax(0,1fr);
+    gap: 11px;
+  }
+  #drawer-items .cart-product-group img {
+    width: 77px;
+    height: 95px;
+  }
+  #drawer-items .cart-product-group .cart-line-title {
+    font-size: 13px;
+  }
+  #drawer-items .cart-product-group .cart-line-details {
+    font-size: 11px;
+  }
+  #drawer-items .cart-product-group .cart-line-info strong {
+    font-size: 12px;
+  }
+  .checkout-product-group .checkout-order-photo {
+    width: 60px;
+    height: 65px;
+  }
+  .checkout-product-group .checkout-order-photo img {
+    width: 60px;
+    height: 65px;
+  }
+  .checkout-color-line {
+    font-size: 11px;
+  }
+}
+
+@media(max-width:360px) {
+  #cart-page-items .cart-product-group {
+    grid-template-columns: 75px minmax(0,1fr);
+    gap: 9px;
+  }
+  #cart-page-items .cart-product-group img {
+    width: 75px;
+    height: 99px;
+  }
+  .cart-color-row .mini-qty button {
+    width: 28px;
+  }
+  .cart-color-row .mini-qty span {
+    width: 30px;
+  }
+  #drawer-items .cart-product-group {
+    grid-template-columns: 65px minmax(0,1fr);
+    gap: 8px;
+  }
+  #drawer-items .cart-product-group img {
+    width: 65px;
+    height: 85px;
+  }
+  .checkout-product-group>strong {
+    font-size: 12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .color-choice,.color-choice-sample,.color-choice-check,.color-choice-name {
+    transition: none!important;
+  }
+}
+
+/* Catálogo inicial: referências sem preços ou cores confirmadas. */
+
+.product-prices .price-consult,.price-row .price-consult {
+  color: #5a070a;
+  font-weight: 650;
+  font-size: clamp(15px,1.5vw,20px);
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+
+.product-prices .price-consult {
+  font-size: 15px;
+}
+
+.consult-note,.photo-reference-note {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #73453f;
+  margin: 10px 0 18px;
+}
+
+.photo-reference-note {
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.catalog-sync-warning {
+  background: #fff3ce;
+  color: #51400e;
+  text-align: center;
+  padding: 13px 18px;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.availability.waiting {
+  color: #6b6b64;
+}

@@ -1,0 +1,439 @@
+/* Galpão dos Tecidos — catálogo consultivo. Preserva tipografia e paleta originais. */
+
+html:not(.store-firebase-ready) #catalog-grid,html:not(.store-firebase-ready) #arrivals-track {
+  visibility: hidden;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  margin-top: 15px;
+  min-width: 0;
+}
+
+.catalog-card-category {
+  display: block;
+  color: #73453f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.product-info .product-name {
+  font-size: clamp(14px,1.1vw,18px);
+  font-weight: 650;
+  line-height: 1.28;
+  margin-bottom: 8px;
+}
+
+.catalog-card-status {
+  font-size: 12px;
+  color: #73453f;
+  margin-bottom: 13px;
+  line-height: 1.35;
+}
+
+.catalog-card-actions {
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid #e3e8e2;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.catalog-details-link {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+
+.catalog-details-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.catalog-add-btn {
+  background: #430508;
+  color: #fff;
+  border: 1px solid #430508;
+  min-height: 40px;
+  width: 100%;
+  font-weight: 800;
+  letter-spacing: .07em;
+  font-size: 10px;
+  cursor: pointer;
+  padding: 9px 8px;
+  border-radius: 0;
+  transition: background .2s;
+}
+
+.catalog-add-btn:hover {
+  background: #5a070a;
+}
+
+.catalog-add-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  background: #e8dcc4;
+  color: #5a070a;
+  border-color: #e8dcc4;
+}
+
+.product-card[hidden] {
+  display: none!important;
+}
+
+.catalog-promo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding-top: 45px;
+  padding-bottom: 45px;
+  border-bottom: 1px solid #e2e5df;
+}
+
+.catalog-promo[hidden] {
+  display: none;
+}
+
+.catalog-promo h2 {
+  font-size: clamp(28px,3.9vw,55px);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  margin: 10px 0;
+  color: #430508;
+}
+
+.catalog-promo p {
+  font-size: 13px;
+  color: #73453f;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.catalog-promo>.btn {
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.product-summary h1 {
+  font-size: clamp(32px,4.2vw,64px);
+  margin: 14px 0 25px;
+}
+
+.consultation-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 13px;
+  font-size: 11px;
+  letter-spacing: .1em;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: #FDF6DA;
+  color: #5a070a;
+}
+
+.consultation-status.consultation {
+  background: #f6f1dc;
+  color: #6d5910;
+}
+
+.consultation-status.unavailable {
+  background: #efefec;
+  color: #73453f;
+}
+
+.consultation-description {
+  color: #73453f;
+  line-height: 1.7;
+  font-size: 15px;
+  margin: 20px 0 14px;
+  max-width: 460px;
+}
+
+.consultation-unit {
+  font-size: 12px;
+  margin: 14px 0 24px;
+  color: #5a070a;
+}
+
+.consultation-unit strong {
+  color: #430508;
+  margin-right: 6px;
+  letter-spacing: .04em;
+}
+
+.product-summary .product-actions {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 15px;
+}
+
+.product-summary .btn-full {
+  width: 100%;
+  justify-content: center;
+  min-height: 54px;
+  text-align: center;
+}
+
+.product-summary .btn-full:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.product-accordion p {
+  line-height: 1.7;
+  color: #73453f;
+  font-size: 14px;
+}
+
+.interest-line {
+  display: grid;
+  grid-template-columns: 84px minmax(0,1fr);
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid #eceeeb;
+  align-items: start;
+}
+
+.interest-line img {
+  display: block;
+  width: 84px;
+  height: 100px;
+  object-fit: cover;
+  background: #FDF6DA;
+}
+
+.interest-line>div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.interest-name {
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+.interest-line span {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #73453f;
+}
+
+.interest-line button {
+  align-self: flex-start;
+  border: 0;
+  padding: 5px 0;
+  background: none;
+  color: #5a070a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  cursor: pointer;
+}
+
+.drawer-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.drawer-actions .btn {
+  width: 100%;
+  justify-content: center;
+  border-radius: 0;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.drawer-actions .btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.drawer-foot p {
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+
+.filter-field [data-categories-filter],.filter-field [data-subcategories-filter] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-legal {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.catalog-sync-warning {
+  font-size: 12px;
+  padding: 12px 20px;
+  margin: 10px auto;
+  background: #fff9dc;
+  border: 1px solid #fcca16;
+  max-width: 960px;
+}
+
+@media(max-width:900px) {
+  .catalog-promo {
+    padding-top: 30px;
+    padding-bottom: 30px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .catalog-promo .btn {
+    min-height: 46px;
+  }
+}
+
+@media(max-width:700px) {
+  .catalog-card-category {
+    font-size: 9px;
+  }
+  .product-info .product-name {
+    font-size: 14px;
+  }
+  .catalog-card-status {
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+  .catalog-add-btn {
+    font-size: 9px;
+    letter-spacing: 0;
+    padding: 10px 4px;
+    min-height: 40px;
+  }
+  .catalog-details-link {
+    font-size: 9px;
+  }
+  .catalog-promo h2 {
+    font-size: 29px;
+  }
+  .catalog-promo p {
+    font-size: 12px;
+  }
+  .interest-line {
+    grid-template-columns: 70px 1fr;
+  }
+  .interest-line img {
+    width: 70px;
+    height: 86px;
+  }
+}
+
+/* V6 — Catálogo geral por quatro grupos amplos. */
+
+.catalog-group-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  padding: 2px 0 20px;
+  margin-bottom: 15px;
+  white-space: nowrap;
+}
+
+.catalog-group-tabs .group-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  border: 1px solid #d8ddd8;
+  color: #430508;
+  background: #fff;
+  padding: 13px 19px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .05em;
+  transition: background .2s,color .2s,border-color .2s;
+}
+
+.catalog-group-tabs .group-chip span {
+  opacity: .58;
+  font-size: 11px;
+}
+
+.catalog-group-tabs .group-chip.is-active,.catalog-group-tabs .group-chip:hover {
+  color: #fff;
+  background: #430508;
+  border-color: #430508;
+}
+
+.catalog-layout {
+  display: block!important;
+}
+
+.catalog-results {
+  width: 100%!important;
+  max-width: none!important;
+  min-width: 0!important;
+}
+
+.catalog-results .catalog-grid {
+  width: 100%;
+}
+
+.catalog-controls {
+  justify-content: space-between;
+}
+
+.editorial-categories .categories-grid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+
+@media(max-width:850px) {
+  .editorial-categories .categories-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .catalog-group-tabs .group-chip {
+    padding: 12px 15px;
+    font-size: 10px;
+  }
+}
+
+@media(max-width:520px) {
+  .catalog-group-tabs {
+    margin-left: 0;
+    margin-right: -12px;
+  }
+  .catalog-controls .product-count {
+    font-size: 12px;
+  }
+  .catalog-group-tabs .group-chip {
+    padding: 10px 12px;
+  }
+}
+
+.demo-ribbon {
+  position: relative;
+  z-index: 10001;
+  display: block;
+  text-align: center;
+  background: #430508;
+  color: #fff;
+  font: 600 11px/1.4 Arial,sans-serif;
+  letter-spacing: .06em;
+  padding: 10px 15px;
+}

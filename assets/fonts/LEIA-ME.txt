@@ -1,0 +1,1 @@
+Para usar a Futura Extra Bold Oblique original, extraia futura-extra-bold-oblique.otf do ZIP da fonte que você já possui e coloque o arquivo nesta pasta, com esse nome exato. Confirme que a licença permite uso na web. A Montserrat carrega pelo Google Fonts; se indisponível, o site usa fontes alternativas do sistema.

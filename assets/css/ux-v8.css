@@ -1,0 +1,319 @@
+/* V8 — Catálogo com filtro lateral e faixa comercial integralmente amarela */
+
+/* A navegação dos grupos ocorre pelo painel lateral, não mais por abas horizontais. */
+
+.catalog-group-tabs {
+  display: none!important;
+}
+
+.catalog-layout {
+  display: block!important;
+  position: static!important;
+}
+
+.catalog-results {
+  width: 100%;
+  min-width: 0;
+}
+
+.catalog-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 0 24px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid #e0e7df;
+}
+
+.filter-toggle {
+  display: inline-flex!important;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px!important;
+  background: #fff!important;
+  border: 1px solid #5a070a!important;
+  color: #430508!important;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: .06em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filter-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.filter-toggle:hover,.filter-toggle[aria-expanded="true"] {
+  background: #5a070a!important;
+  color: #fff!important;
+}
+
+.filter-active-count {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  background: #fcca16;
+  color: #430508;
+  border-radius: 50%;
+  font-size: 11px;
+}
+
+.filter-active-count[hidden] {
+  display: none!important;
+}
+
+.filters {
+  position: fixed!important;
+  top: 0!important;
+  bottom: 0!important;
+  left: 0!important;
+  right: auto!important;
+  z-index: 151!important;
+  width: min(405px,92vw)!important;
+  max-width: 100vw;
+  overflow-y: auto!important;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #fff!important;
+  border: 0!important;
+  box-shadow: 0 15px 45px #43050826;
+  transform: translateX(-105%)!important;
+  transition: transform .25s ease!important;
+  padding: 25px 27px 40px!important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.filters.open {
+  transform: translateX(0)!important;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.filters-head {
+  display: flex!important;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dce5df;
+  padding: 4px 0 18px;
+  font-size: 16px;
+  letter-spacing: .02em;
+}
+
+.filters-head .filter-close {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  border: 0;
+  background: none;
+  color: #430508;
+  cursor: pointer;
+  padding: 6px 10px;
+}
+
+.filters-description {
+  margin: 20px 0 8px;
+  color: #73453f;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.filters .filter-field {
+  padding: 24px 0!important;
+  border: 0;
+  border-bottom: 1px solid #e1e9e1;
+  min-width: 0;
+}
+
+.filters .filter-field legend {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  color: #5a070a;
+}
+
+.filters .checkbox-filter {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.filters .filter-field [data-categories-filter] {
+  display: grid;
+  gap: 4px;
+}
+
+.filters .clear-filters {
+  align-self: flex-start;
+  margin: 21px 0;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.filters-apply {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  text-align: center;
+}
+
+/* A camada de fundo deve ficar abaixo de todos os painéis laterais. */
+#drawer-overlay:not([hidden]) {
+  z-index: 100;
+  background: rgba(25, 12, 12, .35);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+#cart-drawer, #mobile-menu, #filters {
+  z-index: 160 !important;
+}
+
+#toast {
+  z-index: 170;
+}
+
+.catalog-content .product-count {
+  margin-left: auto;
+  font-size: 13px;
+  color: #5a070a;
+  white-space: nowrap;
+}
+
+.catalog-content .sort-label {
+  margin: 0;
+}
+
+/* Faixa promocional full-bleed: usa container interno para alinhar aos outros blocos. */
+
+.catalog-promo {
+  width: 100%!important;
+  max-width: none!important;
+  margin: 0!important;
+  padding: 0!important;
+  background: #fcca16!important;
+  border: 0!important;
+  color: #430508!important;
+}
+
+.catalog-promo .promo-inner {
+  width: min(calc(100% - 64px),1480px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  padding: 58px 0 61px;
+}
+
+.catalog-promo .eyebrow {
+  color: #430508!important;
+}
+
+.catalog-promo h2 {
+  color: #430508!important;
+  max-width: 960px;
+  font-size: clamp(29px,4.1vw,65px);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  margin: 12px 0;
+}
+
+.catalog-promo p {
+  color: #5a070a!important;
+  font-size: 14px;
+}
+
+.catalog-promo a.btn {
+  flex: none;
+  white-space: nowrap;
+  background: #5a070a!important;
+  border: 1px solid #5a070a!important;
+  color: #fff!important;
+}
+
+.catalog-promo a.btn:hover {
+  background: #5a070a!important;
+  border-color: #5a070a!important;
+}
+
+@media(max-width:860px) {
+  .catalog-promo .promo-inner {
+    width: calc(100% - 34px);
+    padding: 40px 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  .catalog-promo h2 {
+    font-size: clamp(30px,7.5vw,51px);
+  }
+  .catalog-promo a.btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .catalog-controls .sort-label {
+    width: auto;
+  }
+  .catalog-content .product-count {
+    margin-left: 0;
+  }
+  .filter-toggle {
+    font-size: 10px;
+  }
+}
+
+@media(max-width:490px) {
+  .catalog-content .sort-label {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .catalog-content .product-count {
+    margin-left: auto;
+  }
+  .filters {
+    padding: 22px 20px 32px!important;
+  }
+  .catalog-promo h2 {
+    font-size: 34px;
+  }
+}
+
+/* Título da área de categorias, controlado pelo painel em Conteúdo → Página inicial → Categorias */
+
+.editorial-categories-heading {
+  text-align: center;
+  padding: clamp(22px,4vw,48px) 12px clamp(24px,4vw,42px);
+}
+
+.editorial-categories-heading .eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  color: #5a070a;
+  letter-spacing: .14em;
+}
+
+.editorial-categories-heading h2 {
+  color: #430508;
+  font-size: clamp(22px,3.5vw,43px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .09em;
+  margin: 12px 0 0;
+  text-transform: uppercase;
+}

@@ -1,0 +1,87 @@
+/* Galpão dos Tecidos V7 — vinho, amarelo ouro e creme. */
+
+:root {
+  --ink: #430508;
+  --sub: #73453f;
+  --paper: #fbfcf8;
+  --cream: #f0f5ef;
+  --line: #dce5dc;
+  --green: #5a070a;
+  --blue: #5a070a;
+  --yellow: #fcca16;
+  --white: #fff;
+}
+
+.announcement {
+  background: var(--green);
+  color: white;
+}
+
+.brand-symbol i:nth-child(1) {
+  background: var(--yellow);
+}
+
+.brand-symbol i:nth-child(2) {
+  background: var(--green);
+}
+
+.brand-symbol i:nth-child(3) {
+  background: var(--blue);
+}
+
+.hero-cta {
+  background: var(--yellow)!important;
+  color: #430508!important;
+  border-color: var(--yellow)!important;
+}
+
+.hero-cta:hover {
+  background: #fff!important;
+  color: var(--green)!important;
+}
+
+.catalog-add-btn,.btn-dark {
+  background: #5a070a;
+  border-color: #5a070a;
+  color: #fff;
+}
+
+.catalog-add-btn:hover,.btn-dark:hover {
+  background: #5a070a;
+  border-color: #5a070a;
+}
+
+.category-tile {
+  position: relative;
+}
+
+.category-tile:focus-visible,.product-card:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.tag {
+  background: var(--yellow);
+  color: #430508;
+}
+
+.footer {
+  background: #430508;
+  color: #fff;
+}
+
+.footer a:hover {
+  color: var(--yellow);
+}
+
+.hero-dots button.active span:after {
+  background: var(--yellow);
+}
+
+.catalog-promo {
+  border-left: 4px solid var(--yellow);
+}
+
+.galpao-in-preview .cookie-banner {
+  display: none!important;
+}

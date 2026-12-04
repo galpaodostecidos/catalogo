@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+  <meta content="#5A070A" name="theme-color"/>
+  <meta content="noindex,nofollow" name="robots"/>
+  <title>
+   Painel administrativo | Galpão dos Tecidos
+  </title>
+  <link href="assets/css/admin.css?v=15" rel="stylesheet"/>
+  <link href="../assets/img/favicon.png" rel="icon" type="image/png"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+   <link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&amp;display=swap" rel="stylesheet"/>
+    <link href="../assets/css/tipografia.css?v=15" rel="stylesheet"/>
+   </link>
+  </link>
+ </head>
+ <body>
+  <div class="loading-screen" id="app-loading" role="status">
+   <img class="loading-logo" src="../assets/img/logo-galpao-clara.webp" alt="Galpão dos Tecidos" width="630" height="564" fetchpriority="high"/>
+   <p>
+    Preparando seu painel...
+   </p>
+  </div>
+  <section class="auth-screen" hidden="" id="setup-screen">
+   <div class="auth-panel">
+    <div class="auth-brand">
+     <img alt="Galpão dos Tecidos" class="admin-brand-logo" src="../assets/img/logo-galpao-clara.webp"/>
+    </div>
+    <span class="eyebrow">
+     CONFIGURAÇÃO INICIAL
+    </span>
+    <h1>
+     Conecte o Firebase.
+    </h1>
+    <p>
+     Confira o arquivo
+     <code>
+      assets/js/firebase-config.js
+     </code>
+     na pasta raiz do site com os dados do seu projeto Firebase. Depois, recarregue esta página.
+    </p>
+    <a class="btn btn-dark" href="https://console.firebase.google.com" rel="noopener noreferrer" target="_blank">
+     ABRIR FIREBASE
+     <span>
+      ↗
+     </span>
+    </a>
+    <p class="subtle">
+     Consulte o guia de configuração para conectar o painel.
+    </p>
+   </div>
+  </section>
+  <section class="auth-screen" hidden="" id="login-screen">
+   <div class="auth-panel">
+    <div class="auth-brand">
+     <img alt="Galpão dos Tecidos" class="admin-brand-logo" src="../assets/img/logo-galpao-clara.webp"/>
+    </div>
+    <span class="eyebrow">
+     ÁREA RESTRITA
+    </span>
+    <h1>
+     Bem-vindo ao painel.
+    </h1>
+    <p>
+     Entre para cuidar dos produtos, das novidades e de cada detalhe da loja.
+    </p>
+    <form class="stack-form" id="login-form">
+     <label>
+      E-mail
+      <input autocomplete="username" id="login-email" placeholder="seuemail@exemplo.com" required="" type="email"/>
+     </label>
+     <label>
+      Senha
+      <input autocomplete="current-password" id="login-password" minlength="6" placeholder="Sua senha" required="" type="password"/>
+     </label>
+     <button class="btn btn-dark full" type="submit">
+      ENTRAR NO PAINEL
+      <span>
+       →
+      </span>
+     </button>
+    </form>
+    <button class="text-button" id="reset-password" type="button">
+     Esqueci minha senha
+    </button>
+    <p class="form-feedback" hidden="" id="login-feedback" role="alert">
+    </p>
+   </div>
+   <div class="auth-side">
+    <div class="auth-side-inner">
+     <span>
+      GALPÃO DOS TECIDOS
+     </span>
+     <h2>
+      A loja muda.
+      <br/>
+      O site acompanha.
+     </h2>
+     <p>
+      Seus produtos e conteúdos em um só lugar.
+     </p>
+    </div>
+   </div>
+  </section>
+  <div class="app-layout" hidden="" id="panel-screen">
+   <aside aria-label="Menu administrativo" class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+     <a aria-label="Ir para visão geral" class="brand" data-nav="dashboard" href="#dashboard">
+      <img alt="Galpão dos Tecidos" class="admin-brand-logo" src="../assets/img/logo-galpao.webp"/>
+      <span class="admin-brand-caption">
+       PAINEL
+       <br/>
+       ADMINISTRATIVO
+      </span>
+     </a>
+     <button aria-label="Fechar menu" class="close-sidebar" data-close-sidebar="" type="button">
+      ×
+     </button>
+    </div>
+    <span class="nav-caption">
+     GERENCIAMENTO
+    </span>
+    <nav class="panel-nav" id="panel-nav">
+     <button class="active" data-nav="dashboard" type="button">
+      <span data-icon="dashboard">
+      </span>
+      Visão geral
+     </button>
+     <button data-nav="products" type="button">
+      <span data-icon="box">
+      </span>
+      Produtos
+     </button>
+     <button data-nav="categories" type="button">
+      <span data-icon="grid">
+      </span>
+      Categorias
+     </button>
+     <button data-nav="banners" type="button">
+      <span data-icon="image">
+      </span>
+      Banners
+     </button>
+     <button data-nav="content" type="button">
+      <span data-icon="edit">
+      </span>
+      Conteúdo do site
+     </button>
+     <button data-nav="promotions" type="button">
+      <span data-icon="tag">
+      </span>
+      Atacado e varejo
+     </button>
+     <button data-nav="settings" type="button">
+      <span data-icon="settings">
+      </span>
+      Configurações
+     </button>
+    </nav>
+    <div class="sidebar-bottom">
+     <button class="sidebar-logout" id="signout" type="button">
+      <span data-icon="logout">
+      </span>
+      Sair do painel
+     </button>
+    </div>
+   </aside>
+   <div class="sidebar-scrim" hidden="" id="sidebar-scrim">
+   </div>
+   <div class="app-main">
+    <header class="topbar">
+     <div class="topbar-left">
+      <button aria-label="Abrir menu" class="menu-toggle" id="menu-toggle" type="button">
+       <span data-icon="menu">
+       </span>
+      </button>
+      <span class="topbar-path">
+       GALPÃO /
+       <b id="topbar-current">
+        VISÃO GERAL
+       </b>
+      </span>
+     </div>
+     <div class="topbar-right">
+      <a class="topbar-preview-link" href="../index.html" rel="noopener noreferrer" target="_blank">
+       VER SITE ↗
+      </a>
+      <span class="connection-status" id="connection-status">
+       <i>
+       </i>
+       CONECTADO
+      </span>
+      <span class="topbar-user" id="user-email">
+      </span>
+      <span class="user-avatar">
+       G
+      </span>
+     </div>
+    </header>
+    <main class="main-content" id="main-content" tabindex="-1">
+    </main>
+   </div>
+  </div>
+  <dialog aria-labelledby="dialog-title" class="edit-dialog" id="edit-dialog">
+   <div class="dialog-head">
+    <div>
+     <span class="eyebrow" id="dialog-kicker">
+      CADASTRO
+     </span>
+     <h2 id="dialog-title">
+      Novo item
+     </h2>
+    </div>
+    <button aria-label="Fechar" class="dialog-close" id="dialog-close" type="button">
+     ×
+    </button>
+   </div>
+   <form data-mobile-tab="edit" id="edit-form">
+    <div aria-label="Alternar edição e prévia" class="dialog-mobile-tabs">
+     <button class="selected" data-dialog-tab="edit" type="button">
+      EDITAR
+     </button>
+     <button data-dialog-tab="preview" type="button">
+      VER PRÉVIA
+     </button>
+    </div>
+    <div class="dialog-body-grid">
+     <div class="dialog-scroll" id="dialog-fields">
+     </div>
+     <aside class="preview-side" id="dialog-preview">
+     </aside>
+    </div>
+    <div class="dialog-actions">
+     <button class="btn btn-outline" id="dialog-cancel" type="button">
+      CANCELAR
+     </button>
+     <button class="btn btn-dark" id="save-button" type="submit">
+      SALVAR ALTERAÇÕES
+      <span>
+       →
+      </span>
+     </button>
+    </div>
+   </form>
+  </dialog>
+  <dialog aria-labelledby="confirm-title" class="confirm-dialog" id="confirm-dialog">
+   <div class="confirm-inner">
+    <span class="eyebrow">
+     CONFIRMAÇÃO
+    </span>
+    <h2 id="confirm-title">
+     Confirmar ação
+    </h2>
+    <p id="confirm-message">
+    </p>
+    <div class="confirm-actions">
+     <button class="btn btn-outline" id="confirm-cancel" type="button">
+      CANCELAR
+     </button>
+     <button class="btn btn-dark" id="confirm-accept" type="button">
+      CONFIRMAR
+     </button>
+    </div>
+   </div>
+  </dialog>
+  <div aria-live="polite" class="toast" id="toast" role="status">
+  </div>
+  <script src="assets/js/admin.js?v=15" type="module">
+  </script>
+ </body>
+</html>
